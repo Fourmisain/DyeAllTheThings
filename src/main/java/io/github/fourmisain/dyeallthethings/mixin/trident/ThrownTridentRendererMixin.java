@@ -9,11 +9,13 @@ import io.github.fourmisain.dyeallthethings.render.Dyeable;
 import net.minecraft.client.model.Model;
 import net.minecraft.client.model.object.projectile.TridentModel;
 import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.ThrownTridentRenderer;
 import net.minecraft.client.renderer.entity.state.ThrownTridentRenderState;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Unit;
@@ -41,17 +43,17 @@ public abstract class ThrownTridentRendererMixin extends EntityRenderer<ThrownTr
 		method = "submit(Lnet/minecraft/client/renderer/entity/state/ThrownTridentRenderState;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;Lnet/minecraft/client/renderer/state/level/CameraRenderState;)V",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/resources/Identifier;IIILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
+			target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/resources/Identifier;III)V",
 			ordinal = 0
 		)
 	)
-	private <S> void submitColoredModel(OrderedSubmitNodeCollector instance, Model<? extends S> model, S state, PoseStack poseStack, Identifier texture, int lightCoords, int overlayCoords, int outlineColor, ModelFeatureRenderer.CrumblingOverlay crumblingOverlay, Operation<Void> original,
+	private <S> void submitColoredModel(SubmitNodeCollector instance, Model<? extends S> model, S state, PoseStack poseStack, Identifier texture, int lightCoords, int overlayCoords, int outlineColor, Operation<Void> original,
 			@Local(argsOnly = true) ThrownTridentRenderState tridentState) {
 		int color = ((Dyeable) tridentState).dyeallthethings$getColor();
 		if (color != DyeAllTheThings.WHITE) {
-			instance.submitModel((Model<Unit>) model, Unit.INSTANCE, poseStack, model.renderType(TRIDENT_LOCATION), tridentState.lightCoords, OverlayTexture.NO_OVERLAY, color, null, tridentState.outlineColor, null);
+			instance.submitModel((Model<Unit>) model, Unit.INSTANCE, poseStack, model.renderType(TRIDENT_LOCATION), tridentState.lightCoords, OverlayTexture.NO_OVERLAY, color, null, tridentState.outlineColor);
 		} else {
-			original.call(instance, model, state, poseStack, texture, lightCoords, overlayCoords, outlineColor, crumblingOverlay);
+			original.call(instance, model, state, poseStack, texture, lightCoords, overlayCoords, outlineColor);
 		}
 	}
 

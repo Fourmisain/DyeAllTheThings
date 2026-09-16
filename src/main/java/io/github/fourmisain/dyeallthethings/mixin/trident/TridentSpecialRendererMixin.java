@@ -6,7 +6,9 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import io.github.fourmisain.dyeallthethings.DyeAllTheThings;
 import io.github.fourmisain.dyeallthethings.render.Dyeable;
 import net.minecraft.client.model.Model;
+import net.minecraft.client.model.object.projectile.TridentModel;
 import net.minecraft.client.renderer.OrderedSubmitNodeCollector;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.special.TridentSpecialRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -39,15 +41,15 @@ public abstract class TridentSpecialRendererMixin implements Dyeable {
 		method = "submit",
 		at = @At(
 			value = "INVOKE",
-			target = "Lnet/minecraft/client/renderer/OrderedSubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/resources/Identifier;IIILnet/minecraft/client/renderer/feature/ModelFeatureRenderer$CrumblingOverlay;)V",
+			target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitModel(Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/resources/Identifier;III)V",
 			ordinal = 0
 		)
 	)
-	private <S> void submitColoredModel(OrderedSubmitNodeCollector instance, Model<? extends S> model, S state, PoseStack poseStack, Identifier texture, int lightCoords, int overlayCoords, int outlineColor, ModelFeatureRenderer.CrumblingOverlay crumblingOverlay, Operation<Void> original) {
+	private <S> void submitColoredModel(SubmitNodeCollector instance, Model<? extends S> model, S state, PoseStack poseStack, Identifier texture, int lightCoords, int overlayCoords, int outlineColor, Operation<Void> original) {
 		if (dyeallthethings$color != DyeAllTheThings.WHITE) {
-			instance.submitModel((Model<Unit>) model, Unit.INSTANCE, poseStack, model.renderType(TRIDENT_LOCATION), lightCoords, OverlayTexture.NO_OVERLAY, dyeallthethings$color, null, outlineColor, crumblingOverlay);
+			instance.submitModel((Model<Unit>) model, Unit.INSTANCE, poseStack, model.renderType(TRIDENT_LOCATION), lightCoords, overlayCoords, dyeallthethings$color, null, outlineColor);
 		} else {
-			original.call(instance, model, state, poseStack, texture, lightCoords, overlayCoords, outlineColor, crumblingOverlay);
+			original.call(instance, model, state, poseStack, texture, lightCoords, overlayCoords, outlineColor);
 		}
 	}
 }

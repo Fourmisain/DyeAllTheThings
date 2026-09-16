@@ -6,7 +6,7 @@
 	"plugin": "io.github.fourmisain.dyeallthethings.MixinPlugin",
 	"mixins": [
 		"MinecraftServerMixin",
-		"RecipeManagerMixin",
+		"RecipeMapMixin",
 		"RecipeSerializersMixin",
 		"access.CauldronInteractionDispatcherAccessor",
 		"trident.ThrownTridentMixin"

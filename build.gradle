@@ -32,7 +32,8 @@ loom {
 
 	runs {
 		client {
-			vmArgs "-Dmixin.debug.export=true"
+			jvmArguments = ["-Dmixin.debug.export=true"]
+			programArguments = ["--username", "Player"]
 		}
 	}
 }
