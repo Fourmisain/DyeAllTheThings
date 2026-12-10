@@ -15,7 +15,7 @@ import java.util.List;
 @Mixin(EquipmentLayerRenderer.class)
 public abstract class EquipmentRendererMixin {
 	@ModifyExpressionValue(
-		method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)V",
+		method = "renderLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;Lnet/minecraft/resources/ResourceKey;Lnet/minecraft/client/model/Model;Ljava/lang/Object;Lnet/minecraft/world/item/ItemStack;Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/resources/Identifier;II)I",
 		at = @At(value = "INVOKE", target = "Lnet/minecraft/client/resources/model/EquipmentClientInfo;getLayers(Lnet/minecraft/client/resources/model/EquipmentClientInfo$LayerType;)Ljava/util/List;")
 	)
 	public List<EquipmentClientInfo.Layer> checkForDyeableLayers(List<EquipmentClientInfo.Layer> layers, @Share("hasDyeableLayer") LocalBooleanRef hasDyeableLayer) {
